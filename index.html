@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop.iah - Belanja Photocard K-Pop</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1 class="logo">Shop.iah</h1>
+            <nav>
+                <a href="#produk">Produk</a>
+                <a href="#keranjang">Keranjang (<span id="cartCount">0</span>)</a>
+                <a href="#pesanan">Pesanan Saya</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="produk" class="section">
+        <div class="container">
+            <h2>Koleksi Photocard K-Pop</h2>
+            <div id="productList" class="product-grid">
+            </div>
+        </div>
+    </section>
+
+    <section id="keranjang" class="section hidden">
+        <div class="container">
+            <h2>Keranjang Belanja</h2>
+            <div id="cartItems"></div>
+            <div class="total-box">
+                <h3>Total: Rp <span id="totalPrice">0</span></h3>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Lanjut ke Pembayaran</button>
+        </div>
+    </section>
+
+    <section id="checkout" class="section hidden">
+        <div class="container">
+            <h2>Checkout</h2>
+            <form id="checkoutForm">
+                <label>Nama Lengkap</label>
+                <input type="text" id="nama" required>
+                
+                <label>Alamat Lengkap</label>
+                <textarea id="alamat" rows="3" required></textarea>
+                
+                <label>No. Telepon</label>
+                <input type="tel" id="telepon" required>
+                
+                <label>Metode Pembayaran</label>
+                <select id="metodePembayaran" required>
+                    <option value="">Pilih Metode</option>
+                    <option value="transfer">Transfer Bank</option>
+                    <option value="ewallet">E-Wallet (GoPay/OVO/Dana)</option>
+                    <option value="cod">COD (Bayar di Tempat)</option>
+                </select>
+                
+                <div class="total-box">
+                    <h3>Total Pembayaran: Rp <span id="checkoutTotal">0</span></h3>
+                </div>
+                <button type="submit" class="btn-pay">Bayar Sekarang</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="payment" class="section hidden">
+        <div class="container">
+            <h2>Instruksi Pembayaran</h2>
+            <div id="paymentInfo"></div>
+            <button class="btn-confirm" onclick="confirmPayment()">Konfirmasi Pembayaran</button>
+        </div>
+    </section>
+
+    <section id="pesanan" class="section hidden">
+        <div class="container">
+            <h2>Pesanan Saya</h2>
+            <div id="orderList"></div>
+        </div>
+    </section>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="orderDetail"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Shop.iah - Photocard K-Pop Store</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
